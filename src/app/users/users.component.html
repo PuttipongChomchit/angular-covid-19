@@ -1,0 +1,51 @@
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>No#</th>
+            <th>Email</th>
+            <th>ชื่อ</th>
+            <th>นามสกุล</th>
+            <th>เพศ</th>
+            <th>เลขปชช.</th>
+            <th>วันเกิด</th>
+            <th>เบอร์โทร</th>
+            <th>รูปหลักฐาน</th>
+            <th>สถานะ</th>
+            <th>จัดการ</th>
+        </tr>
+    </thead>
+    <tbody *ngFor="let file of fileUploads;let i = index;">
+        <tr align="center" style="font-size: 18px;">
+            <td>{{i+1}}</td>
+            <td>{{file.email}}</td>
+            <td>{{file.firstname}}</td>
+            <td>{{file.lastname}}</td>
+            <td>{{file.gerder}}</td>
+            <td>{{file.idCrad}}</td>
+            <td>{{file.birthday | date: 'dd/MM/yyyy'}}</td>
+            <td>{{file.tel}}</td>
+            <td><button (click)="ImgPopup(file.url)"><img src="{{file.url}}" alt="" height="150" width="150"></button>
+            </td>
+            <td>{{file.payment}}</td>
+            <td style="text-align: center">
+                <button (click)='payment(file)' type="button" class="btn btn-success">payment</button>
+                <button (click)='deleteFileUpload(file)' type="button" class="btn btn-danger">DEL</button>
+            </td>
+        </tr>
+    </tbody>
+    <tbody>
+        <tr>
+            <td colspan="10"></td>
+            <td>คิดเป็นเงินการชำระเงิน {{monney()}}</td>
+        </tr>
+    </tbody>
+</table>
+<div id="img" class="popup">
+    <form class="popup-content animate" action="/action_page.php" method="post">
+        <div class="imgcontainer">
+            <span onclick="document.getElementById('img').style.display='none'" class="close"
+                title="Close Modal">&times;</span>
+            <a href="{{imguser()}}"><img src="{{imguser()}}" alt="Avatar" width="100%" height="100%"></a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,16 @@
+.register {
+    margin: 17px;
+    margin-bottom: 80px;
+}
+
+.btn {
+    margin: 5px;
+}
+
+.form-control {
+    margin-bottom: 10px;
+}
+
+label {
+    font-size: large;
+}
